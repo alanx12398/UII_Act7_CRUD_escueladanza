@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Alumnos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn {
+            margin: 5px;
+            padding: 5px 10px;
+            text-decoration: none;
+            color: white;
+            border-radius: 4px; /* Añadido un poco de redondeo para los botones */
+            display: inline-block; /* Para que margin y padding funcionen mejor en <a> */
+            border: none; /* Para el botón de borrar */
+            cursor: pointer; /* Para el botón de borrar */
+            font-size: 0.9em; /* Ajuste para el tamaño de texto de los botones de acción en la tabla */
+        }
+        .btn:hover {
+            opacity: 0.9; /* Efecto hover para todos los botones */
+        }
+        .editar { background-color: #007BFF; }
+        .borrar { background-color: #DC3545; }
+        .agregar { background-color: #28A745; display: inline-block; margin: 10px 0; padding: 10px 15px; color: white; text-decoration: none; }
+        /* Añadido un estilo para el botón "Ver" */
+        .ver { background-color: #6c757d; }
+    </style>
+</head>
+<body>
+    <h1>Listado de Alumnos</h1>
+    <a href="{% url 'agregar_alumno' %}" class="btn agregar">Agregar Nuevo Alumno</a>
+    {% if alumnos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alumno in alumnos %}
+                <tr>
+                    <td>{{ alumno.id }}</td>
+                    <td>{{ alumno.nombre }}</td>
+                    <td>{{ alumno.correo }}</td>
+                    <td>
+                        <a href="{% url 'ver_alumno' alumno.id %}" class="btn ver">Ver</a>
+                        <a href="{% url 'editar_alumno' alumno.id %}" class="btn editar">Editar</a>
+                        <form action="{% url 'borrar_alumno' alumno.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn borrar" onclick="return confirm('¿Estás seguro de que quieres borrar a {{ alumno.nombre }}?');">Borrar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay alumnos registrados aún.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles del Alumno</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { margin: 5px; padding: 5px 10px; text-decoration: none; color: white; }
+        .editar { background-color: #007BFF; }
+        .borrar { background-color: #DC3545; }
+        .agregar { background-color: #28A745; display: inline-block; margin: 10px 0; padding: 10px 15px; color: white; text-decoration: none; }
+        /* Añadido un estilo para el botón de "Volver" para que tenga un color */
+        .volver { background-color: #6c757d; }
+    </style>
+</head>
+<body>
+    <h1>Detalles del Alumno</h1>
+
+    {% if alumno %}
+        <div>
+            <p><strong>ID:</strong> {{ alumno.id }}</p>
+            <p><strong>Nombre:</strong> {{ alumno.nombre }}</p>
+            <p><strong>Correo:</strong> {{ alumno.correo }}</p>
+            <div>
+                <a href="{% url 'editar_alumno' alumno.id %}" class="btn editar">Editar</a>
+                <a href="/" class="btn volver">Volver al listado</a>
+            </div>
+        </div>
+    {% else %}
+        <p>No se encontró el alumno.</p>
+        <a href="/" class="btn volver">Volver al listado</a>
+    {% endif %}
+
+</body>
+</html>
